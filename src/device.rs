@@ -99,15 +99,12 @@ fn device_file_paths(file_name: &str, bundle_name: &str, is_rooted: bool) -> Dev
 /// `ability_uri` is the optional `-U` value (already rewritten for `file://` uploads).
 /// Servo-specific launch flags are included only when servo defaults are enabled.
 pub(crate) fn ability_start_args(run_args: &RunArgs, ability_uri: Option<&str>) -> Vec<String> {
-    let mut args = vec![
-        "shell".to_owned(),
-        "aa".to_owned(),
-        "start".to_owned(),
-        "-a".to_owned(),
-        "EntryAbility".to_owned(),
-        "-b".to_owned(),
-        run_args.bundle_name.clone(),
-    ];
+    let mut args = ["shell", "aa", "start", "-a", "EntryAbility", "-b"]
+        .iter()
+        .cloned()
+        .map(str::to_owned)
+        .collect::<Vec<_>>();
+    args.push(run_args.bundle_name.clone());
     if let Some(uri) = ability_uri {
         args.push("-U".to_owned());
         args.push(uri.to_owned());
